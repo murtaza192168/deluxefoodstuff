@@ -11,6 +11,8 @@ import company from "../data/company";
 import { brand, fonts } from "../theme";
 import usePageMeta from "../seo/usePageMeta";
 import { pageMeta } from "../seo/pageMeta";
+import ChristmasSection from "../festive/ChristmasSection";
+import { inSeason } from "../festive/season";
 
 const { categories, products, brands } = catalogue;
 
@@ -203,6 +205,8 @@ export default function Home() {
           </Grid>
         </Container>
       </Box>
+
+      {inSeason("christmas") && <ChristmasSection />}
 
       {/* Product ranges */}
       <Container maxWidth="lg" sx={{ ...pageX, py: { xs: 8, md: 12 } }}>
