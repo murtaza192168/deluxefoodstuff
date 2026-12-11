@@ -8,6 +8,8 @@ import Footer from "./components/Footer";
 import EnquiryDrawer from "./enquiry/EnquiryDrawer";
 import { SplashDone, RouteLoader } from "./loading/Splash";
 import ScrollReveal from "./motion/ScrollReveal";
+import Snowfall from "./festive/Snowfall";
+import { inSeason } from "./festive/season";
 
 // Each page downloads only when it is first opened, so the site starts faster.
 // If a new version went live while the visitor had the site open, the old page files are
@@ -67,6 +69,7 @@ export default function App() {
         </Suspense>
       </main>
       <ScrollReveal />
+      {inSeason("christmas") && <Snowfall />}
       <Footer />
       <EnquiryDrawer />
       <Analytics />

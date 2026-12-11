@@ -18,6 +18,8 @@ import company, { navItems } from "../data/company";
 import { brand, fonts } from "../theme";
 import useEnquiry from "../enquiry/useEnquiry";
 import useBump from "../motion/useBump";
+import SantaHat from "../festive/SantaHat";
+import { inSeason } from "../festive/season";
 
 const linkSx = {
   position: "relative",
@@ -148,12 +150,15 @@ export default function Navbar() {
             to="/"
             sx={{ display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none" }}
           >
-            <Box
-              component="img"
-              src={Logo}
-              alt=""
-              sx={{ height: { xs: 44, md: 52 }, width: "auto" }}
-            />
+            <Box sx={{ position: "relative", display: "flex" }}>
+              <Box
+                component="img"
+                src={Logo}
+                alt=""
+                sx={{ height: { xs: 44, md: 52 }, width: "auto" }}
+              />
+              {inSeason("christmas") && <SantaHat size={30} sx={{ top: { xs: -13, md: -12 }, left: { xs: 9, md: 13 }, rotate: "14deg" }} />}
+            </Box>
             <Box sx={{ lineHeight: 1 }}>
               <Typography
                 sx={{
