@@ -6,6 +6,7 @@ import ProductCard from "../components/ProductCard";
 import catalogue from "../data/catalogue.json";
 import company from "../data/company";
 import { brand, fonts } from "../theme";
+import { inSeason } from "./season";
 
 // Home page section for the Christmas & New Year season (see season.js for dates).
 const FEATURED = ["marini-ladyfinger-biscuits", "lotus-biscoff-spread", "nutella-hazelnut-spread", "philadelphia-cream-cheese"];
@@ -29,6 +30,7 @@ function Snowflake({ sx }) {
 }
 
 export default function ChristmasSection() {
+  const day = inSeason("christmasDay");
   return (
     <Box component="section" aria-label="Christmas and New Year" sx={{ position: "relative", overflow: "hidden", backgroundColor: brand.ink, color: "#F5EFE2", borderTop: "4px solid #8E2A31" }}>
       <Snowflake sx={{ color: "rgba(217,190,124,.14)", width: 150, top: 24, right: 24 }} />
@@ -38,14 +40,21 @@ export default function ChristmasSection() {
         <Grid container spacing={{ xs: 3, md: 6 }} alignItems="flex-end" sx={{ mb: { xs: 4, md: 5 } }}>
           <Grid size={{ xs: 12, md: 7 }}>
             <Typography sx={{ fontSize: 12.5, fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", color: brand.goldLight }}>
-              Season's greetings · Christmas &amp; New Year
+              {day ? "25 December · Season's greetings" : "Season's greetings · Christmas & New Year"}
             </Typography>
             <Typography component="h2" sx={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: { xs: 38, md: 52 }, lineHeight: 1.05, mt: 1.5 }}>
-              Stock up for festive menus
+              {day ? (
+                <>
+                  <Box component="span" sx={{ fontStyle: "italic", color: brand.goldLight }}>Merry Christmas</Box> from the Delux family
+                </>
+              ) : (
+                "Stock up for festive menus"
+              )}
             </Typography>
             <Typography sx={{ mt: 2, color: "rgba(245,239,226,.78)", fontSize: { xs: 15.5, md: 17 }, maxWidth: 560 }}>
-              Tiramisu, cheesecakes, Christmas desserts and New Year's Eve menus. The bakery and café
-              favourites kitchens ask for most this season, ready at our counter.
+              {day
+                ? "Thank you to every chef, caterer, hotel and ship supplier who trusted our counter this year. Planning New Year's Eve menus? These are ready at our counter."
+                : "Tiramisu, cheesecakes, Christmas desserts and New Year's Eve menus. The bakery and café favourites kitchens ask for most this season, ready at our counter."}
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 5 }}>

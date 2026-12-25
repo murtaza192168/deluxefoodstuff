@@ -9,6 +9,7 @@ import EnquiryDrawer from "./enquiry/EnquiryDrawer";
 import { SplashDone, RouteLoader } from "./loading/Splash";
 import ScrollReveal from "./motion/ScrollReveal";
 import Snowfall from "./festive/Snowfall";
+import ChristmasGreeting from "./festive/ChristmasGreeting";
 import { inSeason } from "./festive/season";
 
 // Each page downloads only when it is first opened, so the site starts faster.
@@ -70,6 +71,7 @@ export default function App() {
       </main>
       <ScrollReveal />
       {inSeason("christmas") && <Snowfall />}
+      {inSeason("christmasDay") && <ChristmasGreeting />}
       <Footer />
       <EnquiryDrawer />
       <Analytics />

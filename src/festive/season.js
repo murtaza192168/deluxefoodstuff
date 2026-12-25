@@ -5,6 +5,11 @@ export const SEASONS = {
     start: "2026-12-11T00:00:00+05:30",
     end: "2027-01-01T00:00:00+05:30", // off from midnight on 1 January
   },
+  // Christmas Eve to Boxing Day: the site says "Merry Christmas" instead of "Season's greetings".
+  christmasDay: {
+    start: "2026-12-24T00:00:00+05:30",
+    end: "2026-12-27T00:00:00+05:30",
+  },
 };
 
 export function inSeason(name, now = Date.now()) {
