@@ -97,7 +97,12 @@ export default function Navbar() {
           sx={{ height: 36, display: "flex", alignItems: "center", justifyContent: "space-between" }}
         >
           {/* Full address on wide screens; a short version where it would crowd the contacts. */}
-          <Box component="span" sx={{ display: { md: "none", lg: "inline" } }}>
+          {inSeason("christmasDay") && (
+            <Box component="span" sx={{ color: brand.goldLight, fontWeight: 600, mr: 2 }}>
+              🎄 Merry Christmas from Delux Enterprise &amp; Deluxe Food Stuff
+            </Box>
+          )}
+          <Box component="span" sx={{ display: { md: "none", lg: inSeason("christmasDay") ? "none" : "inline" } }}>
             {company.address.short} · {company.address.landmark}
           </Box>
           <Box component="span" sx={{ display: { md: "inline", lg: "none" } }}>
