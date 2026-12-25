@@ -99,7 +99,7 @@ export default function Navbar() {
           {/* Full address on wide screens; a short version where it would crowd the contacts. */}
           {inSeason("christmasDay") && (
             <Box component="span" sx={{ color: brand.goldLight, fontWeight: 600, mr: 2 }}>
-              🎄 Merry Christmas from the Delux family
+              🎄 Merry Christmas from Delux Enterprise &amp; Deluxe Food Stuff
             </Box>
           )}
           <Box component="span" sx={{ display: { md: "none", lg: inSeason("christmasDay") ? "none" : "inline" } }}>

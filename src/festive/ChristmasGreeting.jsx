@@ -50,7 +50,7 @@ export default function ChristmasGreeting() {
           Merry Christmas!
         </Typography>
         <Typography sx={{ fontSize: 13.5, color: "rgba(245,239,226,.8)", mt: 0.25 }}>
-          Warm wishes from the Delux family.
+          Warm wishes from Delux Enterprise &amp; Deluxe Food Stuff.
         </Typography>
       </Box>
       <ButtonBase onClick={() => setShow(false)} aria-label="Close greeting" sx={{ color: "rgba(255,255,255,.6)", p: 0.5, "&:hover": { color: "#fff" } }}>

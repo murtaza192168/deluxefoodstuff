@@ -40,7 +40,7 @@ export default function ChristmasSection() {
         <Grid container spacing={{ xs: 3, md: 6 }} alignItems="flex-end" sx={{ mb: { xs: 4, md: 5 } }}>
           <Grid size={{ xs: 12, md: 7 }}>
             <Typography sx={{ fontSize: 12.5, fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", color: brand.goldLight }}>
-              {day ? "25 December · Season's greetings" : "Season's greetings · Christmas & New Year"}
+              {day ? "Delux Enterprise & Deluxe Food Stuff · Season's greetings" : "Season's greetings · Christmas & New Year"}
             </Typography>
             <Typography component="h2" sx={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: { xs: 38, md: 52 }, lineHeight: 1.05, mt: 1.5 }}>
               {day ? (
@@ -93,7 +93,7 @@ export default function ChristmasSection() {
             Get a festive quote
           </Button>
           <Typography sx={{ fontSize: 14, color: "rgba(245,239,226,.65)" }}>
-            Wishing you a joyful Christmas and a prosperous New Year, from the Delux family.
+            Wishing you a joyful Christmas and a prosperous New Year, from Delux Enterprise &amp; Deluxe Food Stuff.
           </Typography>
         </Stack>
       </Container>
