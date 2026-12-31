@@ -12,6 +12,7 @@ import { brand, fonts } from "../theme";
 import usePageMeta from "../seo/usePageMeta";
 import { pageMeta } from "../seo/pageMeta";
 import ChristmasSection from "../festive/ChristmasSection";
+import NewYearSection from "../festive/NewYearSection";
 import { inSeason } from "../festive/season";
 
 const { categories, products, brands } = catalogue;
@@ -207,6 +208,7 @@ export default function Home() {
       </Box>
 
       {inSeason("christmas") && <ChristmasSection />}
+      {inSeason("newYear") && <NewYearSection />}
 
       {/* Product ranges */}
       <Container maxWidth="lg" sx={{ ...pageX, py: { xs: 8, md: 12 } }}>
