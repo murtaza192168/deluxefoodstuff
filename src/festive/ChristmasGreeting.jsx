@@ -3,10 +3,14 @@ import { Box, ButtonBase, Typography } from "@mui/material";
 import { HiX } from "react-icons/hi";
 import { brand, fonts } from "../theme";
 
-// A small "Merry Christmas" card, once per visit, on any page; fades away by itself.
-const KEY = "delux-xmas-greeting-2026";
-
-export default function ChristmasGreeting() {
+// A small festive greeting card, once per visit, on any page; fades away by itself.
+export default function ChristmasGreeting({
+  storageKey = "delux-xmas-greeting-2026",
+  emoji = "🎄",
+  title = "Merry Christmas!",
+  text = "Warm wishes from Delux Enterprise & Deluxe Food Stuff.",
+}) {
+  const KEY = storageKey;
   const [show, setShow] = useState(false);
   useEffect(() => {
     try {
@@ -21,7 +25,7 @@ export default function ChristmasGreeting() {
       clearTimeout(a);
       clearTimeout(b);
     };
-  }, []);
+  }, [KEY]);
   if (!show) return null;
   return (
     <Box
@@ -40,17 +44,17 @@ export default function ChristmasGreeting() {
         py: 1.5,
         backgroundColor: brand.ink,
         color: "#F5EFE2",
-        borderLeft: "4px solid #B3262E",
+        borderLeft: `4px solid ${emoji === "🎄" ? "#B3262E" : brand.gold}`,
         boxShadow: "0 16px 36px -14px rgba(0,0,0,.55)",
       }}
     >
-      <Box component="span" aria-hidden sx={{ fontSize: 30, lineHeight: 1 }}>🎄</Box>
+      <Box component="span" aria-hidden sx={{ fontSize: 30, lineHeight: 1 }}>{emoji}</Box>
       <Box sx={{ flex: 1 }}>
         <Typography sx={{ fontFamily: fonts.serif, fontStyle: "italic", fontWeight: 600, fontSize: 24, lineHeight: 1.1, color: brand.goldLight }}>
-          Merry Christmas!
+          {title}
         </Typography>
         <Typography sx={{ fontSize: 13.5, color: "rgba(245,239,226,.8)", mt: 0.25 }}>
-          Warm wishes from Delux Enterprise &amp; Deluxe Food Stuff.
+          {text}
         </Typography>
       </Box>
       <ButtonBase onClick={() => setShow(false)} aria-label="Close greeting" sx={{ color: "rgba(255,255,255,.6)", p: 0.5, "&:hover": { color: "#fff" } }}>

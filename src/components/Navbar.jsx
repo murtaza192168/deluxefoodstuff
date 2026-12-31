@@ -19,7 +19,7 @@ import { brand, fonts } from "../theme";
 import useEnquiry from "../enquiry/useEnquiry";
 import useBump from "../motion/useBump";
 import SantaHat from "../festive/SantaHat";
-import { inSeason } from "../festive/season";
+import { inSeason, SEASONS } from "../festive/season";
 
 const linkSx = {
   position: "relative",
@@ -97,12 +97,17 @@ export default function Navbar() {
           sx={{ height: 36, display: "flex", alignItems: "center", justifyContent: "space-between" }}
         >
           {/* Full address on wide screens; a short version where it would crowd the contacts. */}
+          {inSeason("newYear") && (
+            <Box component="span" sx={{ color: brand.goldLight, fontWeight: 600, mr: 2 }}>
+              {Date.now() >= Date.parse(SEASONS.newYear.midnight) ? "🎆 Happy New Year 2027 from Delux Enterprise & Deluxe Food Stuff" : "🥂 Happy New Year's Eve from Delux Enterprise & Deluxe Food Stuff"}
+            </Box>
+          )}
           {inSeason("christmasDay") && (
             <Box component="span" sx={{ color: brand.goldLight, fontWeight: 600, mr: 2 }}>
               🎄 Merry Christmas from Delux Enterprise &amp; Deluxe Food Stuff
             </Box>
           )}
-          <Box component="span" sx={{ display: { md: "none", lg: inSeason("christmasDay") ? "none" : "inline" } }}>
+          <Box component="span" sx={{ display: { md: "none", lg: inSeason("christmasDay") || inSeason("newYear") ? "none" : "inline" } }}>
             {company.address.short} · {company.address.landmark}
           </Box>
           <Box component="span" sx={{ display: { md: "inline", lg: "none" } }}>
@@ -162,7 +167,7 @@ export default function Navbar() {
                 alt=""
                 sx={{ height: { xs: 44, md: 52 }, width: "auto" }}
               />
-              {inSeason("christmas") && <SantaHat size={30} sx={{ top: { xs: -13, md: -12 }, left: { xs: 9, md: 13 }, rotate: "14deg" }} />}
+              {inSeason("christmasDay") && <SantaHat size={30} sx={{ top: { xs: -13, md: -12 }, left: { xs: 9, md: 13 }, rotate: "14deg" }} />}
             </Box>
             <Box sx={{ lineHeight: 1 }}>
               <Typography
