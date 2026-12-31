@@ -75,6 +75,7 @@
       .dl-box{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
       .dl-logo{width:76px;height:76px;margin-bottom:14px;animation:dl-breathe 2.4s ease-in-out infinite}
       .dl-name{font:600 30px/1.1 "Cormorant Garamond",Georgia,serif;color:#1C2621;letter-spacing:.01em}
+      .dl-festive{font:600 16px/1.2 Inter,system-ui,sans-serif;color:#B8913F;margin-top:16px;padding:8px 16px;border:1px solid rgba(184,145,63,.5);border-radius:99px;letter-spacing:.02em}
       .dl-tag{font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8A8274;margin-top:10px}
       .dl-icons{display:flex;gap:22px;margin-top:30px;color:#C9C1B1}
       .dl-icons svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;animation:dl-pick 2s ease-in-out infinite}
@@ -111,6 +112,7 @@
         <img class="dl-logo" src="/images/logo-192.webp" alt="" width="76" height="76" />
         <div class="dl-name">Delux Enterprise</div>
         <div class="dl-tag">Crawford Market · Since 1986</div>
+        <div class="dl-festive" id="dl-festive" hidden></div>
         <div class="dl-icons" aria-hidden="true">
           <svg viewBox="0 0 32 32"><path d="M13 3h6v4l2 3v17a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V10l2-3z"/><path d="M11 15h10M11 22h10"/></svg>
           <svg viewBox="0 0 32 32"><path d="M20 6c-1-2 0-3 2-3M20 6c-3 0-4 2-5 6-1 5-4 10-10 13 9 1 15-4 16-11 .4-3 0-6-1-8z"/></svg>
@@ -121,6 +123,16 @@
         <div class="dl-line"></div>
       </div>
     </div>
+    <script>
+      // Festive line on the loading screen. Keep these dates in step with src/festive/season.js (India time).
+      (function () {
+        var now = Date.now(), el = document.getElementById("dl-festive");
+        var start = Date.parse("2026-12-27T00:00:00+05:30"), midnight = Date.parse("2027-01-01T00:00:00+05:30"), end = Date.parse("2027-01-03T00:00:00+05:30");
+        if (!el || now < start || now >= end) return;
+        el.textContent = now < midnight ? "\uD83C\uDF89 Counting down to 2027" : "\uD83C\uDF86 Happy New Year 2027";
+        el.hidden = false;
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

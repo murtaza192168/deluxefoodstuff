@@ -127,6 +127,9 @@ export default function Home() {
   const instagram = useInstagramFeed();
   return (
     <Box sx={{ pt: { xs: "64px", md: "108px" } }}>
+      {/* New Year: first thing on screen until 3 January (dates in festive/season.js) */}
+      {inSeason("newYear") && <NewYearSection />}
+
       {/* Hero */}
       <Box sx={{ borderBottom: `1px solid ${brand.line}` }}>
         <Container maxWidth="lg" sx={pageX}>
@@ -208,7 +211,6 @@ export default function Home() {
       </Box>
 
       {inSeason("christmas") && <ChristmasSection />}
-      {inSeason("newYear") && <NewYearSection />}
 
       {/* Product ranges */}
       <Container maxWidth="lg" sx={{ ...pageX, py: { xs: 8, md: 12 } }}>

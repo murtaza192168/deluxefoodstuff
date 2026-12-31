@@ -14,7 +14,7 @@ export default function Fireworks({ celebrate = false }) {
     if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 0, h = 0, raf = 0, visible = true, last = 0, nextBurst = 0;
+    let w = 0, h = 0, raf = 0, visible = true, last = 0, nextBurst = 0, partyStart = 0;
     const parts = [];
     const size = () => {
       const r = canvas.parentElement.getBoundingClientRect();
@@ -42,7 +42,9 @@ export default function Fireworks({ celebrate = false }) {
     function tick(t) {
       if (!visible) return;
       const dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t;
-      const party = celebrateRef.current;
+      // A burst of confetti for the first 15 seconds of celebrating, then gentle fireworks.
+      if (celebrateRef.current && !partyStart) partyStart = t;
+      const party = celebrateRef.current && t - partyStart < 15000;
       if (t > nextBurst) { burst(); if (party) burst(); nextBurst = t + (party ? 450 : 1100) + Math.random() * 500; }
       if (party) confetti();
       ctx.clearRect(0, 0, w, h);
