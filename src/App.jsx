@@ -10,6 +10,7 @@ import { SplashDone, RouteLoader } from "./loading/Splash";
 import ScrollReveal from "./motion/ScrollReveal";
 import Snowfall from "./festive/Snowfall";
 import ChristmasGreeting from "./festive/ChristmasGreeting";
+import CountdownPill from "./festive/CountdownPill";
 import { inSeason, SEASONS } from "./festive/season";
 
 // Each page downloads only when it is first opened, so the site starts faster.
@@ -72,6 +73,7 @@ export default function App() {
       <ScrollReveal />
       {inSeason("christmas") && <Snowfall />}
       {inSeason("christmasDay") && <ChristmasGreeting />}
+      {Date.now() < Date.parse(SEASONS.newYear.midnight) && inSeason("newYear") && <CountdownPill />}
       {Date.now() >= Date.parse(SEASONS.newYear.midnight) && inSeason("newYear") && (
         <ChristmasGreeting storageKey="delux-newyear-2027" emoji="🎆" title="Happy New Year 2027!" text="Wishing you a prosperous year, from Delux Enterprise & Deluxe Food Stuff." />
       )}
