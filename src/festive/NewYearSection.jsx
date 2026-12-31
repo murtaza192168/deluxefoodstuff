@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaWhatsapp } from "react-icons/fa";
 import company from "../data/company";
 import { brand, fonts } from "../theme";
@@ -9,13 +9,32 @@ import useCountdown, { NEW_YEAR } from "./useCountdown";
 
 // Home page section: a lively countdown to midnight in Mumbai on 31 December, with
 // fireworks; at midnight it turns into "Happy New Year" with confetti. Dates in season.js.
-const wa = `${company.whatsapp}?text=${encodeURIComponent(`Hello ${company.name}, I'd like a quote for my New Year menu.`)}`;
-const PARTY = [
-  { emoji: "🥫", label: "Sauces & dips", to: "/products?category=sauces-condiments-marinades" },
-  { emoji: "🍝", label: "Pasta & noodles", to: "/products?category=noodles-pasta-vermicelli" },
-  { emoji: "🍰", label: "Desserts & syrups", to: "/products?category=syrups-toppings" },
-  { emoji: "🧀", label: "Cheese & dairy", to: "/products?category=dairy-milk-coconut-products" },
+// Same five checks as the New Year reel, so visitors from Instagram see the same message.
+const wa = `${company.whatsapp}?text=${encodeURIComponent(`Hello ${company.name}, I'd like to plan my January order.`)}`;
+const CHECKS = [
+  ["Check expiry dates", "on what's already on your shelf."],
+  ["Keep a backup", "for your top five items, so the kitchen never stops."],
+  ["Check your pack sizes.", "Buy what you'll actually use, not what looks cheaper."],
+  ["Keep a small buffer.", "Demand can jump overnight, and January is no exception."],
+  ["Tell your supplier early.", "Orders placed early get ready on time."],
 ];
+
+function Checklist() {
+  return (
+    <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, mt: { xs: 3, md: 3.5 }, mx: "auto", maxWidth: 600, textAlign: "left", display: "grid", gap: 1.1 }}>
+      {CHECKS.map(([b, t], i) => (
+        <Box component="li" key={b} sx={{ display: "flex", alignItems: "center", gap: 1.75, px: 2, py: 1.4, borderRadius: "14px", backgroundColor: "rgba(255,255,255,.06)", border: "1px solid rgba(245,239,226,.16)", backdropFilter: "blur(2px)" }}>
+          <Box sx={{ flexShrink: 0, width: 36, height: 36, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 17, color: brand.ink, background: "linear-gradient(180deg, #F4DA93, #C99E46)" }}>
+            {i + 1}
+          </Box>
+          <Typography sx={{ fontSize: { xs: 15, md: 16.5 }, lineHeight: 1.4, color: "rgba(245,239,226,.85)" }}>
+            <Box component="b" sx={{ color: "#F5EFE2" }}>{b}</Box> {t}
+          </Typography>
+        </Box>
+      ))}
+    </Box>
+  );
+}
 
 function Digit({ value, label }) {
   const v = String(value).padStart(2, "0");
@@ -67,8 +86,16 @@ function Colon() {
 
 export default function NewYearSection() {
   const { arrived, d, h, m, s } = useCountdown();
+  // deluxefoodstuff.online/#new-year (the reel's link) opens straight at this section.
+  const { hash } = useLocation();
+  const ref = useRef(null);
+  useEffect(() => {
+    if (hash !== "#new-year") return;
+    const t = setTimeout(() => ref.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 400);
+    return () => clearTimeout(t);
+  }, [hash]);
   return (
-    <Box component="section" aria-label="New Year" sx={{ position: "relative", overflow: "hidden", color: "#F5EFE2", borderTop: `4px solid ${brand.gold}`,
+    <Box ref={ref} id="new-year" component="section" aria-label="New Year" sx={{ scrollMarginTop: { xs: "64px", md: "108px" }, position: "relative", overflow: "hidden", color: "#F5EFE2", borderTop: `4px solid ${brand.gold}`,
       background: "radial-gradient(ellipse 90% 70% at 50% 30%, #24332B 0%, #1C2621 45%, #0F1512 100%)" }}>
       <Fireworks celebrate={arrived} />
       <Container maxWidth="md" sx={{ position: "relative", px: { xs: 2, sm: 3 }, py: { xs: 7, md: 10 }, textAlign: "center" }}>
@@ -97,34 +124,27 @@ export default function NewYearSection() {
           </Stack>
         )}
 
-        <Typography sx={{ mt: { xs: 4, md: 5 }, color: "rgba(245,239,226,.85)", fontSize: { xs: 16, md: 18 }, maxWidth: 620, mx: "auto" }}>
-          {arrived
-            ? `Thank you to every chef, caterer, hotel and ship supplier who worked with us in ${NEW_YEAR - 1}. Here's to a delicious ${NEW_YEAR}!`
-            : "Party menus, midnight buffets, celebration desserts. Your kitchen's New Year's Eve essentials are ready at our counter."}
+        <Typography sx={{ mt: { xs: 4, md: 5 }, fontFamily: fonts.serif, fontWeight: 700, fontSize: { xs: 26, md: 34 }, lineHeight: 1.15 }}>
+          {arrived ? "Start the year in control" : "Before the January rush: 5 checks"}
         </Typography>
-
-        {!arrived && (
-          <Stack direction="row" justifyContent="center" sx={{ mt: 3, gap: 1, flexWrap: "wrap" }}>
-            {PARTY.map((p) => (
-              <Box key={p.label} component={Link} to={p.to} sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, px: 1.75, py: 0.9, borderRadius: 99, textDecoration: "none", color: "#F5EFE2", fontSize: 14.5, fontWeight: 600,
-                backgroundColor: "rgba(255,255,255,.07)", border: "1px solid rgba(245,239,226,.22)", transition: "transform .15s, background-color .15s", "&:hover": { backgroundColor: "rgba(217,190,124,.18)", transform: "translateY(-2px)" } }}>
-                <span aria-hidden>{p.emoji}</span> {p.label}
-              </Box>
-            ))}
-          </Stack>
-        )}
+        <Typography sx={{ mt: 1, color: "rgba(245,239,226,.72)", fontSize: { xs: 15, md: 16.5 } }}>
+          Every January, orders go up. Plan for it, so your kitchen never runs out.
+        </Typography>
+        <Checklist />
 
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} justifyContent="center" sx={{ mt: 4 }}>
           <Button href={wa} target="_blank" rel="noopener noreferrer" variant="contained" startIcon={<FaWhatsapp size={18} />}
             sx={{ height: 52, px: 3.5, borderRadius: 99, fontWeight: 700, backgroundColor: brand.gold, color: brand.ink, boxShadow: "0 10px 24px -10px rgba(201,162,78,.8)", "&:hover": { backgroundColor: brand.goldLight } }}>
-            {arrived ? `Plan your ${NEW_YEAR} orders` : "Order for tonight's party"}
+            Plan your January order
           </Button>
           <Button component={Link} to="/products" variant="outlined"
             sx={{ height: 52, px: 3.5, borderRadius: 99, color: "#F5EFE2", borderColor: "rgba(217,190,124,.6)", "&:hover": { borderColor: brand.goldLight, backgroundColor: "rgba(217,190,124,.1)" } }}>
             Browse the catalogue
           </Button>
         </Stack>
-        <Typography sx={{ mt: 3, fontSize: 13, color: "rgba(245,239,226,.55)" }}>From Delux Enterprise &amp; Deluxe Food Stuff, Crawford Market</Typography>
+        <Typography sx={{ mt: 3.5, fontSize: { xs: 14, md: 15 }, color: "rgba(245,239,226,.7)", fontStyle: "italic", maxWidth: 560, mx: "auto" }}>
+          Wishing every kitchen, caterer and reseller a strong New Year. From all of us at Delux Enterprise &amp; Deluxe Food Stuff, Crawford Market.
+        </Typography>
       </Container>
     </Box>
   );
